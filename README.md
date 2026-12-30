@@ -1,8 +1,10 @@
-# 유튜브 미리보기 고정 (YouTube Preview Pin)
+<img src="icons/icon128.png" width="96" alt="핀뷰 아이콘">
+
+# 핀뷰 PinView
 
 **한국어** | [English](README.en.md)
 
-유튜브 목록에서 영상에 마우스를 올리면 재생되는 **미리보기를 고정해서, 마우스를 치워도 크게 이어서 볼 수 있게** 하는 크롬 확장 프로그램입니다.
+핀뷰는 유튜브 목록에서 영상에 마우스를 올리면 재생되는 **미리보기를 고정해서, 마우스를 치워도 크게 이어서 볼 수 있게** 하는 크롬 확장 프로그램입니다.
 
 ## 왜 만들었나
 
@@ -107,6 +109,7 @@
 | `manifest.json` | 확장 프로그램 설정 (Manifest V3) |
 | `content.js` | 고정, 조작, 단축키 |
 | `content.css` | 확대 화면과 컨트롤 모양 |
+| `icons/` | 확장 프로그램 아이콘 |
 
 빌드 과정이나 외부 라이브러리는 없습니다. 파일을 고친 뒤 `chrome://extensions`에서 새로고침하면 바로 반영됩니다.
 
@@ -120,4 +123,4 @@
 
 ---
 
-이 프로젝트는 YouTube 및 Google과 관련이 없는 비공식 확장 프로그램입니다. YouTube는 Google LLC의 상표입니다.
+핀뷰는 YouTube 및 Google과 관련이 없는 비공식 확장 프로그램입니다. YouTube는 Google LLC의 상표입니다.

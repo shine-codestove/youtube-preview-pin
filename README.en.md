@@ -1,8 +1,10 @@
-# YouTube Preview Pin (유튜브 미리보기 고정)
+<img src="icons/icon128.png" width="96" alt="PinView icon">
+
+# PinView (핀뷰)
 
 [한국어](README.md) | **English**
 
-A Chrome extension that **pins the preview YouTube plays when you hover over a video, so it keeps playing, enlarged, after you move the mouse away**.
+PinView is a Chrome extension that **pins the preview YouTube plays when you hover over a video, so it keeps playing, enlarged, after you move the mouse away**.
 
 The extension's interface is in Korean. This page gives the English meaning of each button.
 
@@ -121,6 +123,7 @@ The extension uses YouTube's own preview player instead of creating another one.
 | `manifest.json` | Extension settings (Manifest V3) |
 | `content.js` | Pinning, controls and shortcuts |
 | `content.css` | Styles for the enlarged view and controls |
+| `icons/` | Extension icons |
 
 There is no build step and there are no dependencies. Edit a file, then reload the extension on `chrome://extensions`.
 
@@ -134,4 +137,4 @@ If something goes wrong, please open an [issue](https://github.com/shine-codesto
 
 ---
 
-This is an unofficial extension and is not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.
+PinView is an unofficial extension and is not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.
