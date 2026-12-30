@@ -125,7 +125,7 @@
 
 [MIT 라이선스](LICENSE)로 배포합니다. 저작권과 라이선스 문구를 유지하면 누구나 자유롭게 쓰고, 고치고, 다시 배포할 수 있습니다.
 
-Copyright (c) 2026 shine-codestove
+Copyright (c) 2026 [CODESTOVE](https://www.codestove.io)
 
 ---
 

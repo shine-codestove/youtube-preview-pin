@@ -139,7 +139,7 @@ If something goes wrong, please open an [issue](https://github.com/shine-codesto
 
 Released under the [MIT License](LICENSE). You are free to use, modify and redistribute it as long as you keep the copyright and license notice.
 
-Copyright (c) 2026 shine-codestove
+Copyright (c) 2026 [CODESTOVE](https://www.codestove.io)
 
 ---
 
