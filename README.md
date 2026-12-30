@@ -4,7 +4,9 @@
 
 **한국어** | [English](README.en.md)
 
-핀뷰는 유튜브 목록에서 영상에 마우스를 올리면 재생되는 **미리보기를 고정해서, 마우스를 치워도 크게 이어서 볼 수 있게** 하는 크롬 확장 프로그램입니다.
+핀뷰는 유튜브 목록에서 영상에 마우스를 올리면 재생되는 **미리보기를 고정해서, 마우스를 치워도 크게 이어서 볼 수 있게** 하는 크롬 확장 프로그램입니다. 화면은 유튜브 표시 언어에 따라 한글이나 영어로 나옵니다.
+
+![미리보기를 고정하고, 마우스를 치운 뒤, 작은 화면으로 바꿔 목록을 둘러보는 시연](docs/demo.gif)
 
 ## 왜 만들었나
 
@@ -109,6 +111,7 @@
 | `manifest.json` | 확장 프로그램 설정 (Manifest V3) |
 | `content.js` | 고정, 조작, 단축키 |
 | `content.css` | 확대 화면과 컨트롤 모양 |
+| `_locales/` | 언어별 확장 이름과 설명 |
 | `icons/` | 확장 프로그램 아이콘 |
 
 빌드 과정이나 외부 라이브러리는 없습니다. 파일을 고친 뒤 `chrome://extensions`에서 새로고침하면 바로 반영됩니다.
@@ -124,6 +127,8 @@
 ## 라이선스
 
 [MIT 라이선스](LICENSE)로 배포합니다. 저작권과 라이선스 문구를 유지하면 누구나 자유롭게 쓰고, 고치고, 다시 배포할 수 있습니다.
+
+시연 화면의 영상은 Blender Studio의 [Coffee Run](https://www.youtube.com/watch?v=PVGeM40dABA)이며 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 라이선스로 사용했습니다. 이 영상에는 MIT 라이선스가 적용되지 않습니다.
 
 Copyright (c) 2026 [CODESTOVE](https://www.codestove.io)
 

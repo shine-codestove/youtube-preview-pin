@@ -6,7 +6,9 @@
 
 PinView is a Chrome extension that **pins the preview YouTube plays when you hover over a video, so it keeps playing, enlarged, after you move the mouse away**.
 
-The extension's interface is in Korean. This page gives the English meaning of each button.
+The interface is in English, or in Korean when YouTube is set to Korean.
+
+![Demo: pin a preview, move the mouse away, then switch to the small size and keep browsing](docs/demo.gif)
 
 ## Why
 
@@ -38,23 +40,11 @@ Requires Chrome 125 or later. The extension is not on the Chrome Web Store, so y
 ## Usage
 
 1. Hover over a video in a YouTube list and wait for the preview to start.
-2. Click **고정해서 보기 (P)** ("Pin and watch") at the top left of the preview, or press `P`.
+2. Click **Pin (P)** at the top left of the preview, or press `P`.
 3. The video fills the window and the sound turns on. You can now move the mouse away.
-4. Press `Esc` or click **닫기** ("Close") when you are done. When the video ends, you return to the list automatically.
+4. Press `Esc` or click **Close** when you are done. When the video ends, you return to the list automatically.
 
 Click the picture to play or pause. The bar at the bottom controls position and volume, and hides when the mouse is still for a moment.
-
-### Buttons
-
-| Button | Meaning |
-| --- | --- |
-| 재생 / 일시정지 | Play / Pause |
-| 음소거 / 소리 켜기 | Mute / Unmute |
-| 원래 페이지에서 듣기 | Listen on the original page (shown when preview sound is blocked) |
-| 자막 | Captions |
-| 작게 / 크게 | Small / Large |
-| 전체화면 | Full screen |
-| 닫기 | Close |
 
 ### Sizes
 
@@ -87,7 +77,7 @@ Apart from `P`, shortcuts work only while a video is pinned. They are ignored wh
 
 YouTube decides for each video whether its preview may have sound. In the videos we compared, music videos and playlists were the ones mostly blocked. This extension does not remove that restriction.
 
-When you pin such a video, a notice appears and the mute button changes to **원래 페이지에서 듣기** ("Listen on the original page"). Click it to continue from the same position on the regular video page.
+When you pin such a video, a notice appears and the mute button changes to **Open with sound**. Click it to continue from the same position on the regular video page.
 
 ### Is this an ad blocker?
 
@@ -123,6 +113,7 @@ The extension uses YouTube's own preview player instead of creating another one.
 | `manifest.json` | Extension settings (Manifest V3) |
 | `content.js` | Pinning, controls and shortcuts |
 | `content.css` | Styles for the enlarged view and controls |
+| `_locales/` | Extension name and description per language |
 | `icons/` | Extension icons |
 
 There is no build step and there are no dependencies. Edit a file, then reload the extension on `chrome://extensions`.
@@ -138,6 +129,8 @@ If something goes wrong, please open an [issue](https://github.com/shine-codesto
 ## License
 
 Released under the [MIT License](LICENSE). You are free to use, modify and redistribute it as long as you keep the copyright and license notice.
+
+The video in the demo is [Coffee Run](https://www.youtube.com/watch?v=PVGeM40dABA) by Blender Studio, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The MIT License does not cover it.
 
 Copyright (c) 2026 [CODESTOVE](https://www.codestove.io)
 

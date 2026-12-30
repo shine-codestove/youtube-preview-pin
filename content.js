@@ -10,6 +10,31 @@
   const MODE_KEY = 'ypp-mode';
   const IDLE_MS = 2500;
 
+  // MAIN world에서는 chrome.i18n을 쓸 수 없어 문구를 직접 고른다. 유튜브 표시 언어를 따른다.
+  const TEXT = {
+    ko: {
+      pin: '고정해서 보기 (P)', play: '재생', pause: '일시정지', playTip: '재생/일시정지 (스페이스)',
+      mute: '음소거', unmute: '소리 켜기', muteTip: '음소거 (M)',
+      open: '원래 페이지에서 듣기', openTip: '소리가 나는 원래 영상 페이지로 이동 (M)',
+      cc: '자막', ccTip: '자막 켜기/끄기 (C)', small: '작게', large: '크게', sizeTip: '크기 전환 (S)',
+      full: '전체화면', fullTip: '전체화면 (F)', close: '닫기', closeTip: '고정 해제 (Esc)',
+      seek: '재생 위치', volume: '음량',
+      silent: '유튜브가 미리보기 소리를 제공하지 않는 영상입니다. 소리는 원래 페이지에서 들을 수 있습니다.',
+      error: '유튜브 재생 오류입니다. 페이지를 새로고침해 주세요.',
+    },
+    en: {
+      pin: 'Pin (P)', play: 'Play', pause: 'Pause', playTip: 'Play/pause (Space)',
+      mute: 'Mute', unmute: 'Unmute', muteTip: 'Mute (M)',
+      open: 'Open with sound', openTip: 'Go to the regular video page, which has sound (M)',
+      cc: 'CC', ccTip: 'Captions on/off (C)', small: 'Small', large: 'Large', sizeTip: 'Change size (S)',
+      full: 'Full screen', fullTip: 'Full screen (F)', close: 'Close', closeTip: 'Unpin (Esc)',
+      seek: 'Position', volume: 'Volume',
+      silent: 'YouTube does not provide sound for this preview. Open the video page to hear it.',
+      error: 'YouTube playback error. Please reload the page.',
+    },
+  };
+  let text = TEXT.en;
+
   let pinned = false;
   let videoId = null;
   let wasMuted = true;
@@ -100,7 +125,7 @@
   }
   function setMode(mode) {
     root.dataset.ypp = mode;
-    ui.mode.textContent = mode === 'full' ? '작게' : '크게';
+    ui.mode.textContent = mode === 'full' ? text.small : text.large;
     try { localStorage.setItem(MODE_KEY, mode); } catch { /* 저장 못 해도 동작에는 지장 없음 */ }
     window.dispatchEvent(new Event('resize'));
   }
@@ -118,7 +143,7 @@
     updatePinButton();
     wake();
     refresh();
-    if (silentOnly()) toast('유튜브가 미리보기 소리를 제공하지 않는 영상입니다. 소리는 원래 페이지에서 들을 수 있습니다.');
+    if (silentOnly()) toast(text.silent);
   }
   function openWatchPage() {
     const url = `/watch?v=${encodeURIComponent(videoId)}&t=${Math.floor(player()?.getCurrentTime() || 0)}s`;
@@ -237,14 +262,14 @@
     // 재생 오류가 나면 검은 화면에 갇히지 않도록 목록으로 돌려보낸다.
     if (p.querySelector('.ytp-error')?.checkVisibility()) {
       unpin();
-      toast('유튜브 재생 오류입니다. 페이지를 새로고침해 주세요.');
+      toast(text.error);
       return;
     }
     const dur = p.getDuration() || 0, cur = p.getCurrentTime() || 0;
-    ui.play.textContent = state === 1 || state === 3 ? '일시정지' : '재생';
+    ui.play.textContent = state === 1 || state === 3 ? text.pause : text.play;
     const silent = silentOnly();
-    ui.mute.textContent = silent ? '원래 페이지에서 듣기' : p.isMuted() ? '소리 켜기' : '음소거';
-    ui.mute.title = silent ? '소리가 나는 원래 영상 페이지로 이동 (M)' : '음소거 (M)';
+    ui.mute.textContent = silent ? text.open : p.isMuted() ? text.unmute : text.mute;
+    ui.mute.title = silent ? text.openTip : text.muteTip;
     ui.vol.hidden = silent;
     ui.vol.value = p.isMuted() ? 0 : p.getVolume();
     if (!seeking) {
@@ -253,9 +278,9 @@
       ui.time.textContent = `${fmt(cur)} / ${fmt(dur)}`;
     }
   }
-  function toast(text) {
+  function toast(message) {
     document.getElementById('ypp-toast')?.remove();
-    const t = el('div', 'ypp-toast', { textContent: text });
+    const t = el('div', 'ypp-toast', { textContent: message });
     t.setAttribute('role', 'status');
     root.append(t);
     setTimeout(() => t.remove(), 5000);
@@ -267,8 +292,9 @@
   }
   function buildUi() {
     if (ui) return;
-    const button = (text, title, fn) => {
-      const b = el('button', '', { type: 'button', textContent: text, title });
+    text = (root.lang || navigator.language).toLowerCase().startsWith('ko') ? TEXT.ko : TEXT.en;
+    const button = (label, title, fn) => {
+      const b = el('button', '', { type: 'button', textContent: label, title });
       b.addEventListener('click', () => { fn(); b.blur(); });
       return b;
     };
@@ -282,16 +308,16 @@
     const bar = el('div', 'ypp-bar');
     ui = {
       box,
-      pin: el('div', 'ypp-pin', { textContent: '고정해서 보기 (P)' }),
-      play: button('일시정지', '재생/일시정지 (스페이스)', togglePlay),
-      seek: range('ypp-seek', '재생 위치', 100, 'any'),
+      pin: el('div', 'ypp-pin', { textContent: text.pin }),
+      play: button(text.pause, text.playTip, togglePlay),
+      seek: range('ypp-seek', text.seek, 100, 'any'),
       time: el('span', 'ypp-time'),
-      mute: button('음소거', '음소거 (M)', toggleMute),
-      vol: range('ypp-vol', '음량', 100, 1),
-      cc: button('자막', '자막 켜기/끄기 (C)', toggleCaptions),
-      mode: button('작게', '크기 전환 (S)', () => setMode(root.dataset.ypp === 'full' ? 'mini' : 'full')),
-      full: button('전체화면', '전체화면 (F)', toggleFullscreen),
-      close: button('닫기', '고정 해제 (Esc)', unpin),
+      mute: button(text.mute, text.muteTip, toggleMute),
+      vol: range('ypp-vol', text.volume, 100, 1),
+      cc: button(text.cc, text.ccTip, toggleCaptions),
+      mode: button(text.small, text.sizeTip, () => setMode(root.dataset.ypp === 'full' ? 'mini' : 'full')),
+      full: button(text.full, text.fullTip, toggleFullscreen),
+      close: button(text.close, text.closeTip, unpin),
     };
     stage.addEventListener('click', togglePlay);
     box.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });

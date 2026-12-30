@@ -104,8 +104,11 @@ html[data-ypp="mini"] #ypp-ui { box-shadow: 0 8px 30px rgba(0,0,0,.5); }
 #ypp-vol { width: 80px; }
 #ypp-time { flex: none; font-variant-numeric: tabular-nums; font-size: 13px; }
 html[data-ypp="mini"] #ypp-vol { display: none; }
-html[data-ypp="mini"] #ypp-bar { padding: 28px 8px 8px; gap: 2px; }
-html[data-ypp="mini"] #ypp-bar button { padding: 0 7px; font-size: 13px; }
+/* 작은 화면에서는 재생 위치를 윗줄, 버튼을 아랫줄에 둔다. */
+html[data-ypp="mini"] #ypp-bar { flex-wrap: wrap; padding: 24px 8px 6px; gap: 2px 0; }
+html[data-ypp="mini"] #ypp-bar button { height: 30px; padding: 0 5px; font-size: 12px; }
+html[data-ypp="mini"] #ypp-seek { order: -2; flex: 1 1 calc(100% - 115px); }
+html[data-ypp="mini"] #ypp-time { order: -1; min-width: 100px; text-align: right; font-size: 12px; }
 
 #ypp-toast {
   position: fixed; z-index: 2147483002; left: 50%; top: 32px; transform: translateX(-50%);
