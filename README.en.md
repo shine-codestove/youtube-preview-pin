@@ -135,6 +135,12 @@ There is no build step and there are no dependencies. Edit a file, then reload t
 
 If something goes wrong, please open an [issue](https://github.com/shine-codestove/youtube-preview-pin/issues) with the video link and your Chrome version.
 
+## License
+
+Released under the [MIT License](LICENSE). You are free to use, modify and redistribute it as long as you keep the copyright and license notice.
+
+Copyright (c) 2026 shine-codestove
+
 ---
 
 PinView is an unofficial extension and is not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.

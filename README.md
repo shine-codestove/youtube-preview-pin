@@ -121,6 +121,12 @@
 
 문제가 있으면 [이슈](https://github.com/shine-codestove/youtube-preview-pin/issues)에 영상 링크와 크롬 버전을 함께 남겨 주세요.
 
+## 라이선스
+
+[MIT 라이선스](LICENSE)로 배포합니다. 저작권과 라이선스 문구를 유지하면 누구나 자유롭게 쓰고, 고치고, 다시 배포할 수 있습니다.
+
+Copyright (c) 2026 shine-codestove
+
 ---
 
 핀뷰는 YouTube 및 Google과 관련이 없는 비공식 확장 프로그램입니다. YouTube는 Google LLC의 상표입니다.
