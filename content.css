@@ -1,17 +1,19 @@
 /* ---------- 고정된 유튜브 미리보기 확대 ---------- */
-html[data-ypp] { --ypp-w: 100vw; --ypp-h: 100vh; --ypp-gap: 0px; --ypp-r: 0px; }
+html[data-ypp] { --ypp-w: 100vw; --ypp-h: 100vh; --ypp-gap: 0px; --ypp-r: 0px; --ypp-x: auto; --ypp-right: var(--ypp-gap); }
 html[data-ypp="mini"] {
   --ypp-w: clamp(360px, 40vw, 800px);
   --ypp-h: calc(var(--ypp-w) * 9 / 16);
   --ypp-gap: 20px;
   --ypp-r: 12px;
 }
+/* 추천 목록이 오른쪽에 있는 영상 페이지에서는 왼쪽 아래에 띄운다. */
+html[data-ypp="mini"][data-ypp-left] { --ypp-x: var(--ypp-gap); --ypp-right: auto; }
 
-html[data-ypp] .ytdVideoPreviewLoaderVideoPreviewContainer {
+html[data-ypp-src="inline"] .ytdVideoPreviewLoaderVideoPreviewContainer {
   position: fixed !important;
   position-anchor: auto !important;
   position-area: none !important;
-  inset: auto var(--ypp-gap) var(--ypp-gap) auto !important;
+  inset: auto var(--ypp-right) var(--ypp-gap) var(--ypp-x) !important;
   width: var(--ypp-w) !important;
   height: var(--ypp-h) !important;
   max-width: none !important;
@@ -26,11 +28,11 @@ html[data-ypp] .ytdVideoPreviewLoaderVideoPreviewContainer {
   overflow: hidden !important;
   pointer-events: none !important;
 }
-html[data-ypp] ytd-video-preview {
+html[data-ypp-src="inline"] ytd-video-preview {
   --ytd-video-preview-width: var(--ypp-w) !important;
   --ytd-video-preview-height: var(--ypp-h) !important;
 }
-html[data-ypp] :is(
+html[data-ypp-src="inline"] :is(
   ytd-video-preview,
   .ytdVideoPreviewVideoPreviewContainer,
   .ytdVideoPreviewMediaContainer,
@@ -49,17 +51,32 @@ html[data-ypp] :is(
   padding: 0 !important;
   border-radius: 0 !important;
 }
-html[data-ypp] .ytdVideoPreviewPlayerContainer { inset: 0 !important; }
+html[data-ypp-src="inline"] .ytdVideoPreviewPlayerContainer { inset: 0 !important; }
 /* 유튜브 기본 컨트롤은 아래 컨트롤과 겹치므로 숨긴다. */
-html[data-ypp] :is(.ytdVideoPreviewPlayerControls, .ytdVideoPreviewMetadata) { visibility: hidden !important; }
-html[data-ypp] :is(.ytdVideoPreviewPlayerControls, .ytdVideoPreviewMetadata) * { visibility: hidden !important; }
-html[data-ypp] #inline-preview-player .html5-video-container { width: 100% !important; height: 100% !important; }
-html[data-ypp] #inline-preview-player video {
+html[data-ypp-src="inline"] :is(.ytdVideoPreviewPlayerControls, .ytdVideoPreviewMetadata) { visibility: hidden !important; }
+html[data-ypp-src="inline"] :is(.ytdVideoPreviewPlayerControls, .ytdVideoPreviewMetadata) * { visibility: hidden !important; }
+html[data-ypp-src="inline"] #inline-preview-player .html5-video-container { width: 100% !important; height: 100% !important; }
+html[data-ypp-src="inline"] #inline-preview-player video {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
 }
+
+/* ---------- 영상 페이지 iframe ---------- */
+#ypp-frame {
+  position: fixed; z-index: 2147483000; border: 0; background: #000; pointer-events: none;
+  left: var(--ypp-x); right: var(--ypp-right); bottom: var(--ypp-gap);
+  width: var(--ypp-w); height: var(--ypp-h); border-radius: var(--ypp-r);
+}
+#ypp-frame:not(.ypp-styled) { opacity: 0; }
+/* 광고 중에는 유튜브 화면을 직접 누를 수 있게 하고, 막대는 위쪽으로 옮긴다. */
+html[data-ypp-ad] #ypp-frame { pointer-events: auto; }
+html[data-ypp-ad] #ypp-ui, html[data-ypp-ad] #ypp-stage { pointer-events: none; }
+html[data-ypp][data-ypp-ad] #ypp-bar { pointer-events: auto; inset: 0 0 auto auto; padding: 8px; background: none; }
+html[data-ypp-ad] #ypp-ui.ypp-idle #ypp-bar { opacity: 1; }
+html[data-ypp-ad] #ypp-bar > * { display: none; }
+html[data-ypp-ad] #ypp-bar > :nth-last-child(-n+3) { display: block; background: rgba(0,0,0,.7); }
 
 /* ---------- 고정 버튼 ---------- */
 /* pointer-events: none 이어야 버튼 위에서도 유튜브가 "아직 영상 위"로 인식한다. */
@@ -69,6 +86,7 @@ html[data-ypp] #inline-preview-player video {
   background: rgba(0,0,0,.8); color: #fff;
   font: 500 14px/1 Roboto, "Apple SD Gothic Neo", sans-serif;
 }
+#ypp-pin.ypp-small { padding: 6px 8px; font-size: 12px; }
 #ypp-pin.ypp-on { display: block; }
 #ypp-pin.ypp-hot { background: #fff; color: #0f0f0f; }
 
@@ -76,7 +94,7 @@ html[data-ypp] #inline-preview-player video {
 #ypp-ui { display: none; }
 html[data-ypp] #ypp-ui {
   display: block; position: fixed; z-index: 2147483001;
-  right: var(--ypp-gap); bottom: var(--ypp-gap);
+  left: var(--ypp-x); right: var(--ypp-right); bottom: var(--ypp-gap);
   width: var(--ypp-w); height: var(--ypp-h);
   border-radius: var(--ypp-r); overflow: hidden;
   font: 500 14px/1 Roboto, "Apple SD Gothic Neo", sans-serif; color: #fff;

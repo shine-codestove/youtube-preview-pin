@@ -39,17 +39,32 @@ Requires Chrome 125 or later. The extension is not on the Chrome Web Store, so y
 
 ## Usage
 
-1. Hover over a video in a YouTube list and wait for the preview to start.
-2. Click **Pin (P)** at the top left of the preview, or press `P`.
+1. Hover over a video in a YouTube list and wait a moment.
+2. Click **Pin (P)** at the top left of the thumbnail, or press `P`.
 3. The video fills the window and the sound turns on. You can now move the mouse away.
 4. Press `Esc` or click **Close** when you are done. When the video ends, you return to the list automatically.
 
 Click the picture to play or pause. The bar at the bottom controls position and volume, and hides when the mouse is still for a moment.
 
+### Where it works
+
+It works in most lists that show video thumbnails. Where YouTube does not play a preview, the extension opens the regular video page inside the current one and shows only its player.
+
+| Place | How it plays |
+| --- | --- |
+| Search results and other lists that play previews | Pins YouTube's preview |
+| Channel pages (Home, Videos, Shorts), playlists, and suggestions next to a video | Plays the regular video page in place |
+
+Playing the regular video page differs in a few ways:
+
+- **Ads may play**, just as when you click a video, and the video may be added to your watch history if you are signed in. During ads, YouTube's own Skip button stays available.
+- Playback takes about 1 to 3 seconds to start.
+- If you were already watching a video, it pauses while another is pinned and resumes when you close it.
+
 ### Sizes
 
 - **Large:** fills the browser window.
-- **Small:** sits in the bottom right corner, so you can keep browsing the list while you watch.
+- **Small:** sits in the bottom right corner, or bottom left on a video page so it does not cover the suggestions. You can keep browsing the list while you watch.
 - **Full screen:** fills the whole display.
 
 Your last choice of large or small is remembered for the next time you pin.
@@ -81,17 +96,17 @@ When you pin such a video, a notice appears and the mute button changes to **Ope
 
 ### Is this an ad blocker?
 
-No. It does not block or skip ads. It only pins and enlarges the preview YouTube already shows. Ads may play as usual if you go to the regular video page.
+No. It does not block or skip ads. It only pins YouTube's preview or shows the player from the regular video page. Where it uses the regular video page, ads may play as usual.
 
 ### The pin button does not appear
 
 - Make sure you reloaded the YouTube tab after installing or updating.
-- It works only where YouTube plays a real video as the preview. When tested signed out, the Videos tab on a channel showed only a short moving image, which cannot be pinned.
-- If inline playback is turned off in your YouTube settings, previews do not start.
+- Keep the mouse still on the thumbnail for about a second. The button does not appear over the title.
+- It does not appear on ad thumbnails.
 
 ### The picture quality is low
 
-The extension uses whatever quality YouTube sends for previews. In testing that was 480p.
+When it pins YouTube's preview, the extension uses whatever quality YouTube sends for previews. In testing that was 480p. Where it opens the regular video page, YouTube picks the quality automatically, usually 720p in testing.
 
 ## Permissions and privacy
 
@@ -101,12 +116,14 @@ The extension uses whatever quality YouTube sends for previews. In testing that 
 
 ## How it works
 
-The extension uses YouTube's own preview player instead of creating another one.
+The extension uses YouTube's own players instead of creating another one. Where there is a preview player, it works like this:
 
 1. **Pin:** while pinned, it intercepts mouse enter and leave events before YouTube receives them. YouTube believes the mouse is still over the video and keeps playing.
 2. **Enlarge:** it changes only the player's position and size with CSS, without moving the player in the page.
 3. **Control:** play, seek, volume and captions call functions provided by YouTube's player.
 4. **Unpin:** it passes the withheld "mouse left" event to YouTube, which returns the page to normal.
+
+Where there is no preview player, it opens the video page from the same YouTube site in an `iframe`, uses CSS to show only the player, and controls it with the same buttons.
 
 | File | Role |
 | --- | --- |
@@ -122,7 +139,8 @@ There is no build step and there are no dependencies. Edit a file, then reload t
 
 - It depends on YouTube's page structure, so a YouTube redesign may break it.
 - If playback fails, it unpins the video and asks you to reload the page.
-- It was tested mainly on search results while signed out.
+- It was tested signed out on search results, channels, playlists and video pages. Lists that need sign-in, such as home recommendations and subscriptions, have not been checked.
+- Videos that cannot be played, such as private or age-restricted ones, show a notice and return you to the list.
 
 If something goes wrong, please open an [issue](https://github.com/shine-codestove/youtube-preview-pin/issues) with the video link and your Chrome version.
 
