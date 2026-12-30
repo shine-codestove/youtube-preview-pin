@@ -1,8 +1,8 @@
 # 유튜브 미리보기 고정 (YouTube Preview Pin)
 
-유튜브 목록에서 영상에 마우스를 올리면 재생되는 **미리보기를 고정해서, 마우스를 치워도 크게 이어서 볼 수 있게** 하는 크롬 확장 프로그램입니다.
+**한국어** | [English](README.en.md)
 
-> A Chrome extension that pins YouTube's hover preview so it keeps playing, enlarged, after you move the mouse away. The interface is in Korean.
+유튜브 목록에서 영상에 마우스를 올리면 재생되는 **미리보기를 고정해서, 마우스를 치워도 크게 이어서 볼 수 있게** 하는 크롬 확장 프로그램입니다.
 
 ## 왜 만들었나
 
