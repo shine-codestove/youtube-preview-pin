@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "유튜브 미리보기 고정",
+  "version": "1.0.1",
+  "description": "마우스를 올리면 재생되는 유튜브 미리보기를 고정해서 크게 봅니다.",
+  "minimum_chrome_version": "125",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
