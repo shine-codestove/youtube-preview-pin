@@ -22,7 +22,15 @@ YouTube's hover preview lets you watch without leaving the list, but it is awkwa
 
 ## Installation
 
-Requires Chrome 125 or later. The extension is not on the Chrome Web Store, so you install it manually.
+Requires Chrome 125 or later.
+
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/jflbekejhijjhmghoidomjkngmnoblod)**
+
+Click **Add to Chrome** on the store page, then reload any open YouTube tabs. New versions are installed automatically.
+
+### Manual installation
+
+You can also install from a file instead of the store. If you already installed it manually, remove that copy on `chrome://extensions` before installing from the store.
 
 1. Download `youtube-preview-pin.zip` from the [latest release](https://github.com/shine-codestove/youtube-preview-pin/releases/latest) and unzip it.
 2. Move the unzipped `youtube-preview-pin` folder somewhere permanent. The extension stops working if you move or delete the folder after installing.
@@ -31,7 +39,7 @@ Requires Chrome 125 or later. The extension is not on the Chrome Web Store, so y
 5. Click **Load unpacked** and select the `youtube-preview-pin` folder.
 6. Reload any open YouTube tabs.
 
-### Updating
+### Updating a manual installation
 
 1. Overwrite the contents of the folder with the files from the new release.
 2. On `chrome://extensions`, click the reload (↻) button for this extension.

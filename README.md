@@ -20,7 +20,15 @@
 
 ## 설치
 
-크롬 125 이상이 필요합니다. 크롬 웹 스토어에는 등록되어 있지 않아 직접 설치해야 합니다.
+크롬 125 이상이 필요합니다.
+
+**[크롬 웹 스토어에서 설치](https://chromewebstore.google.com/detail/jflbekejhijjhmghoidomjkngmnoblod)**
+
+스토어 페이지에서 **Chrome에 추가**를 누르고, 열려 있던 유튜브 탭을 새로고침합니다. 새 버전은 자동으로 업데이트됩니다.
+
+### 직접 설치
+
+스토어를 쓰지 않고 파일로 설치할 수도 있습니다. 이미 직접 설치해 쓰고 있었다면, 스토어에서 설치하기 전에 `chrome://extensions`에서 기존 것을 삭제하세요.
 
 1. [최신 릴리스](https://github.com/shine-codestove/youtube-preview-pin/releases/latest)에서 `youtube-preview-pin.zip`을 내려받아 압축을 풉니다.
 2. 압축을 푼 `youtube-preview-pin` 폴더를 계속 둘 위치로 옮깁니다. 설치한 뒤 폴더를 옮기거나 지우면 동작하지 않습니다.
@@ -29,7 +37,7 @@
 5. **압축해제된 확장 프로그램을 로드합니다**를 누르고 `youtube-preview-pin` 폴더를 선택합니다.
 6. 열려 있던 유튜브 탭을 새로고침합니다.
 
-### 업데이트
+### 직접 설치한 경우의 업데이트
 
 1. 새 릴리스의 파일로 기존 폴더의 내용을 덮어씁니다.
 2. `chrome://extensions`에서 이 확장의 새로고침(↻) 버튼을 누릅니다.
